@@ -1,0 +1,16 @@
+seed: 6701
+data:
+  league: E0
+  raw_dir: data/raw
+  processed_dir: data/processed
+  train: ["2020-21", "2021-22", "2022-23", "2023-24"]
+  validation: ["2024-25"]
+  test: ["2025-26"]
+  expected_matches_per_season: 380
+models:
+  candidates: [m0, m1, m2, m3]
+  prior_std_grid: [0.25, 0.5, 1.0, 2.0]
+evaluation:
+  goal_metrics: [goal_log_likelihood, outcome_log_loss, brier_score]
+  outcome_order: [H, D, A]
+  results_dir: results
