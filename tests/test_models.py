@@ -34,3 +34,33 @@ def test_vi():
     w,_,_=fit_map("M2",d,3,std,steps=5)
     mu,sd,_=fit_vi("M2",d,w,std,steps=5,samples=3)
     assert torch.isfinite(mu).all() and (sd>0).all()
+
+def test_m4g_marginal_and_joint():
+    from event_forecasting.models.glm import nb
+    d=dataset()
+    w=init("M4",1,3,"cpu",torch.float64)
+    a=likelihood("M4G",w,d)
+    b=likelihood("M4",w,d,"goals")
+    assert torch.allclose(a,b)
+    assert torch.allclose(likelihood("M4G",w,d),likelihood("M4G",w,{**d,"shots":d["shots"]+100}))
+    goal,shot,conv,k=components("M4G",w,d["ids"])
+    assert torch.allclose(a,nb(d["goals"],goal,k).sum(-1))
+
+def test_adaptive_outcomes():
+    from event_forecasting.evaluation.predict import outcome_pmf
+    d=dataset()
+    w=init("M0",1,3,"cpu",torch.float64)
+    w[:,0,0]=5.0
+    p,tail=outcome_pmf("M0",w,d["ids"],max_goal=5)
+    assert tail.max()<1e-7
+    assert torch.allclose(p.sum(-1),torch.ones_like(tail),atol=1e-8)
+    assert torch.allclose(p[...,0],p[...,2],atol=1e-8)
+    p,tail=outcome_pmf("M0",w,d["ids"],max_goal=5,cap=5)
+    assert torch.isnan(p).all() and tail.min()>.9
+
+def test_adaptive_m0_m1_equivalence():
+    d=dataset()
+    std=torch.ones(1,dtype=torch.float64)
+    a,_,_=fit_map("M0",d,3,std,steps=300,tol=1e-3)
+    b,_,_=fit_map("M1",d,3,std,steps=300,tol=1e-3)
+    assert torch.allclose(likelihood("M0",a,d,"goals"),likelihood("M1",b,d,"goals"),atol=1e-7)
