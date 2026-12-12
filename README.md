@@ -37,3 +37,6 @@ Scaffold initialized. Data preparation and statistical models are separate stage
 
 ## Colab experiments
 Open notebooks/experiment_colab.ipynb in Colab (GPU runtime). Add the notebook-scoped Secret GITHUB_TOKEN with Contents access to this repository. A read-only token suffices for cloning; publishing needs write access. The notebook runs tests and a validation smoke test, then a pilot. Full runs and final test require manual flags. Results persist on Drive if enabled; optional publication uses a separate results branch with dry-run by default. See docs/experiment_plan.md. For local execution install the experiment extra and run python scripts/run_study.py --device cpu --stage real --out results/local-pilot.
+
+## HW3 milestone — model revision
+Use [milestone_colab.ipynb](notebooks/milestone_colab.ipynb) for the second experimental iteration, described in [milestone protocol](docs/milestone_protocol.md). The original executed pilot notebook is retained. The new study has seven conditions (including M4G), adaptive scoring, convergence diagnostics, paired simulation summaries and VI predictive checks. Default milestone notebook runs validation only and preserves the final test. New experimental results require execution; no outcomes are claimed here.
