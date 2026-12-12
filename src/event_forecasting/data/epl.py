@@ -61,7 +61,13 @@ def audit_matches(frame, season):
     }).fillna(True)
     bad = flags.any(axis=1)
     rejected = d.loc[bad].copy()
-    rejected["reason"] = flags.loc[bad].apply(lambda row: ";".join(row.index[row]),axis=1)
+    # Build an explicitly indexed Series, including when no rows are rejected.
+    rejected["reason"] = pd.Series(
+        [";".join(name for name, active in zip(flags.columns, row) if active)
+         for row in flags.loc[bad].itertuples(index=False, name=None)],
+        index=rejected.index,
+        dtype="string",
+    )
     clean = d.loc[~bad].copy()
     clean[COUNTS] = clean[COUNTS].astype(int)
     return clean, rejected
