@@ -34,3 +34,6 @@ See [data instructions](data/README.md) for sourcing and preparing the dataset.
 
 ## Status
 Scaffold initialized. Data preparation and statistical models are separate stages; no fitted models or empirical conclusions yet.
+
+## Colab experiments
+Open notebooks/experiment_colab.ipynb in Colab (GPU runtime). Add the notebook-scoped Secret GITHUB_TOKEN with Contents access to this repository. A read-only token suffices for cloning; publishing needs write access. The notebook runs tests and a validation smoke test, then a pilot. Full runs and final test require manual flags. Results persist on Drive if enabled; optional publication uses a separate results branch with dry-run by default. See docs/experiment_plan.md. For local execution install the experiment extra and run python scripts/run_study.py --device cpu --stage real --out results/local-pilot.
