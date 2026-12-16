@@ -40,3 +40,27 @@ Open notebooks/experiment_colab.ipynb in Colab (GPU runtime). Add the notebook-s
 
 ## HW3 milestone — model revision
 Use [milestone_colab.ipynb](notebooks/milestone_colab.ipynb) for the second experimental iteration, described in [milestone protocol](docs/milestone_protocol.md). The original executed pilot notebook is retained. The new study has seven conditions (including M4G), adaptive scoring, convergence diagnostics, paired simulation summaries and VI predictive checks. Default milestone notebook runs validation only and preserves the final test. New experimental results require execution; no outcomes are claimed here.
+
+## Data-scarce sports: partial observation and CPU replay
+
+The project is motivated by data collection for an Archery Tag simulation, where
+attempts and successful hits are expensive to annotate. Football is a data-rich
+testbed with a related attempt-to-success structure, not a validated proxy for
+Archery Tag dynamics. The new validation-only study estimates how much recording
+historical shot counts helps when every final goal count is known. See
+[protocol and observed pilot results](docs/partial_observation_protocol.md).
+
+No GPU or GCP credits are needed for this path. Install the base package, and use
+a CPU runtime in Colab or locally:
+
+```bash
+python -m pip install -e .
+OPENBLAS_NUM_THREADS=1 python scripts/run_partial_observation.py --out results/partial-validation
+python scripts/benchmark_marginalization.py --out results/marginalization.csv
+python -m unittest discover -s tests -p test_cpu_map.py -v
+```
+
+The original PyTorch milestone, synthetic experiments and BBVI remain unchanged.
+The CPU replay uses SciPy L-BFGS-B, not Adam; it is a numerical cross-check,
+not a claim that the optimizers are identical. The new runner never opens
+the final held-out test.
