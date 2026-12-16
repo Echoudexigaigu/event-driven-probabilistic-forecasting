@@ -65,3 +65,15 @@ The original PyTorch milestone, synthetic experiments and BBVI remain unchanged.
 The CPU replay uses SciPy L-BFGS-B, not Adam; it is a numerical cross-check,
 not a claim that the optimizers are identical. The new runner never opens
 the final held-out test.
+
+## Final evaluation (CPU)
+
+Use [final_colab.ipynb](notebooks/final_colab.ipynb) after the exploratory
+validation study. The [frozen final protocol](docs/final_protocol.md) preserves
+the seven full-history MAP models and 111 annotation/window settings, records
+all 555 validation candidates before opening the test, and targets four
+synthetic optimizer stress cells. The explicit final-test flag is off by
+default. Set it only when ready for the single held-out evaluation; do not
+tune afterward. Results are persisted to Drive, with optional isolated GitHub
+publication. No GPU or GCP credit is required. Final results are pending the
+notebook execution.
