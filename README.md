@@ -50,8 +50,9 @@ Archery Tag dynamics. The new validation-only study estimates how much recording
 historical shot counts helps when every final goal count is known. See
 [protocol and observed pilot results](docs/partial_observation_protocol.md).
 
-No GPU or GCP credits are needed for this path. Install the base package, and use
-a CPU runtime in Colab or locally:
+No GPU or GCP credits are needed for this path. Open [partial_observation_colab.ipynb](notebooks/partial_observation_colab.ipynb), select a CPU runtime, enable the notebook-scoped `GITHUB_TOKEN` Secret, and run all cells. Results persist on Drive by default; optional publication uses a separate results branch.
+
+Alternatively, install the base package locally:
 
 ```bash
 python -m pip install -e .
