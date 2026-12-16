@@ -8,7 +8,7 @@ from event_forecasting.utils.colab_auth import git_auth
 
 ALLOWED={".csv",".json",".png",".svg",".md",".yaml"}
 SECRET=re.compile(r"gh[pousr]_[A-Za-z0-9_]{20,}|github_pat_[A-Za-z0-9_]+|-----BEGIN [A-Z ]*PRIVATE KEY-----")
-def publish(run_dir,repo_dir,confirm=False):
+def publish(run_dir,repo_dir,confirm=False,source_branch="main"):
     root=Path(repo_dir).resolve(strict=True)
     src=Path(run_dir).resolve(strict=True)
     run_id=src.name
@@ -37,11 +37,11 @@ def publish(run_dir,repo_dir,confirm=False):
         return branch
     def git(*args,cwd=root):
         return subprocess.check_output(["git",*args],cwd=cwd,text=True).strip()
-    if git("status","--porcelain") or git("branch","--show-current")!="main":
-        raise ValueError("Start from clean main")
+    if git("status","--porcelain") or git("branch","--show-current")!=source_branch:
+        raise ValueError("Start from clean "+source_branch)
     with tempfile.TemporaryDirectory(prefix="publish-run-") as td:
         work=Path(td)/"checkout"
-        git("worktree","add","--detach",str(work),"main")
+        git("worktree","add","--detach",str(work),"HEAD")
         try:
             dest=work/"results"/"forecasting"/run_id
             dest.mkdir(parents=True,exist_ok=False)
