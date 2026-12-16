@@ -72,8 +72,9 @@ Use [final_colab.ipynb](notebooks/final_colab.ipynb) after the exploratory
 validation study. The [frozen final protocol](docs/final_protocol.md) preserves
 the seven full-history MAP models and 111 annotation/window settings, records
 all 555 validation candidates before opening the test, and targets four
-synthetic optimizer stress cells. The explicit final-test flag is off by
-default. Set it only when ready for the single held-out evaluation; do not
-tune afterward. Results are persisted to Drive, with optional isolated GitHub
-publication. No GPU or GCP credit is required. Final results are pending the
-notebook execution.
+synthetic optimizer stress cells. The notebook begins with the test gate closed, reuses compatible Drive snapshots
+when available, and opens the held-out test automatically only after the freeze
+and stress checks pass. Running this dedicated final notebook authorizes the test;
+it never reruns an already verified test. Results are persisted to a new Drive
+snapshot and published automatically to an isolated GitHub results branch (write
+access required). Do not tune afterward. No GPU or GCP credit is required. Final results are pending a verified completed notebook run.

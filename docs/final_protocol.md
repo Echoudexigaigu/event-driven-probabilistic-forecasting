@@ -70,11 +70,29 @@ real evaluation protocol based on these results.
 ## Operation
 
 Open notebooks/final_colab.ipynb in a CPU Colab runtime, enable GITHUB_TOKEN
-Secret access, set OPEN_FINAL_TEST=True only if ready to open the final season,
-then Run all. By default the notebook freezes the MAP fits and rechecks
-synthetic convergence but does not open the test. Drive stores all outputs.
-A dedicated results publication step defaults to dry-run; it excludes weights
-and match-level predictions. The optional previous partial-observation artifact
-bundle is copied from its existing Drive directory if available.
+Secret access (write permission for result publication), then Run all. The
+dedicated final notebook authorizes evaluation only after all development
+checks pass. Its internal gate starts False and automatically changes to True
+when a new test is safe to open. The original stage code is pinned at commit
+1f75b151c97a50a9b1ff5ae88bf4c991d5a5ad4f in a detached worktree, so previously
+frozen weights can pass the original exact source-commit check. The new
+notebook/publication revision is recorded separately.
+
+The notebook automatically finds compatible prior Drive snapshots, copies
+verified freeze/stress artifacts (or all verified already-completed evaluation
+artifacts) into a new uniquely named directory, and runs only missing stages.
+It never overwrites old directories or removes test access markers. If a prior
+test has already been opened but a completed result cannot be verified, stop
+for review instead of trying another run. A best-effort shared Drive lock plus
+a second access-marker check prevents accidental overlapping evaluations;
+do not run multiple final notebooks concurrently. If no compatible previous
+snapshot exists and no prior test access is recorded, freeze and stress recheck
+run from scratch.
+
+Drive stores all outputs. The final cell automatically dry-runs the isolated
+publisher, pushes permitted small artifacts to a unique branch, and verifies
+the remote ref. If publication is blocked, the complete results remain on
+Drive; repair write permission and rerun only the publication cell. A prior
+partial-observation artifact bundle is copied if present.
 
 No new GCP instance, neural network, or comprehensive synthetic grid is needed.
