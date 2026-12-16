@@ -1,0 +1,46 @@
+{
+  "cells": [
+    [
+      500,
+      0.4,
+      false
+    ],
+    [
+      500,
+      0.7,
+      false
+    ],
+    [
+      1520,
+      0.7,
+      false
+    ],
+    [
+      500,
+      0.7,
+      true
+    ]
+  ],
+  "models": [
+    "M2G",
+    "M2",
+    "M4G",
+    "M4"
+  ],
+  "reps": 5,
+  "priors": [
+    0.15,
+    0.3,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "max_steps": 1200,
+  "tolerance": 0.001,
+  "device": "cpu",
+  "torch": "2.14.1+cpu",
+  "adam_dtype": "float32",
+  "lbfgsb_dtype": "float64",
+  "seconds": 209.50879326900008,
+  "note": "New CPU-generated draws; identical within each Adam/L-BFGS-B pair, not the original GPU samples."
+}

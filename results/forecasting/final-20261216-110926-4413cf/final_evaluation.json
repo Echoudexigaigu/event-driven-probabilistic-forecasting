@@ -1,0 +1,15 @@
+{
+  "split": "test",
+  "season": "2025-26",
+  "matches": 380,
+  "source_commit": "1f75b151c97a50a9b1ff5ae88bf4c991d5a5ad4f",
+  "test_sha256": "cf18fe14f292abb3dfd187771e0f0c587c051f5dbf19dce83833b5804def8ed0",
+  "freeze_sha256": "5e2ed4e2e2887364c92857d91f6dae7b34b5f8f8d5a5d2611a68618480cf50f5",
+  "seconds": 2.903811962999953,
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "python": "3.13.18",
+  "bootstrap": "conditional circular moving blocks, approximate; no season-level inference",
+  "max_tail": 1.887379141862766e-15,
+  "inference": "MAP plug-in"
+}
